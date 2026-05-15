@@ -1,0 +1,29 @@
+import qrcode
+
+# Ma'lumotlar
+my_links = {
+    "Instagram": "https://www.instagram.com/_ulugbekovvvx71_",
+    "Telegram": "https://t.me/ulugbekovvv_3",
+    "Google_Mail": "mailto:tojibayevlutfulla@gmail.com"
+}
+
+def generate_individual_qrs():
+    print("--- QR KODLAR YARATILMOQDA ---")
+    
+    for name, link in my_links.items():
+        qr = qrcode.QRCode(version=1, box_size=10, border=4)
+        qr.add_data(link)
+        qr.make(fit=True)
+        img = qr.make_image(fill_color="black", back_color="white")
+        
+        file_name = f"{name}_QR.png"
+        img.save(file_name)
+        print(f"✅ {name} uchun QR kod tayyorlandi.")
+
+    print("\nHamma QR kodlar papkangizga saqlandi! 📂")
+    
+    # FAQAT BITTA SHU QATOR QOLSIN:
+    input("\nDasturni yopish uchun Enter tugmasini bosing...")
+
+if __name__ == "__main__":
+    generate_individual_qrs()
